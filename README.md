@@ -6,16 +6,24 @@ Personal dotfiles for macOS, inspired by [holman/dotfiles](https://github.com/ho
 
 ## Quick start
 
-**Full** (Xcode CLT → license → Homebrew → gh auth → clone this repo → bootstrap):
+**Interactive TUI installer (recommended)** — launches a Bubble Tea wizard (`↑/↓` + `Space` + `Enter`) with zero dependencies:
+
+**macOS / Linux:**
 
 ```sh
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Naoya-Studio/dotfiles/main/script/setup)"
 ```
 
-<details>
-<summary><strong>Other</strong></summary>
+**Windows (PowerShell):**
 
-Same URL. **Single**: `... --homebrew`. **Multiple**: `... --homebrew --github`. Modes: `core`, `homebrew`, `alfred`, `git`, `macos`, `tmux`, `github`, `ghostty` (with or without `--`). Run order: homebrew → git → github → ...
+```powershell
+irm https://raw.githubusercontent.com/Naoya-Studio/dotfiles/main/script/setup.ps1 | iex
+```
+
+<details>
+<summary><strong>Non-interactive CLI flags (macOS)</strong></summary>
+
+Same URL. **Single**: `... --homebrew`. **Multiple**: `... --homebrew --github`. Modes: `full`, `core`, `homebrew`, `alfred`, `git`, `macos`, `tmux`, `github`, `ghostty`, `starship` (with or without `--`). Run order: homebrew → git → github → ghostty → starship → alfred → macos → tmux. Set `DOT_NO_TUI=1` to skip the TUI.
 
 | Option            | Command          | What it does                                                                                                          |
 | ----------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -101,8 +109,10 @@ dot --edit
 ```
 dotfiles/
 ├── bin/dot              # dot, dot update, dot pull, dot edit, dot shared
+├── installer/           # Zero-dependency Go (Bubble Tea / Huh) TUI setup wizard
 ├── script/
-│   ├── setup            # One-liner entry (full / core)
+│   ├── setup            # macOS/Linux entry (launches TUI or CLI flags)
+│   ├── setup.ps1        # Windows PowerShell entry (launches TUI)
 │   ├── install-homebrew-only
 │   ├── bootstrap        # Symlinks + dot
 │   ├── install          # All install.sh + brew bundle + set-defaults

@@ -1,0 +1,78 @@
+name: Release TUI Installer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'installer/**'
+      - '.github/workflows/release-installer.yml'
+    tags:
+      - 'installer-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: installer/go.mod
+          cache-dependency-path: installer/go.sum
+
+      - name: Build binaries for macOS, Linux, and Windows
+        working-directory: installer
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          VERSION="${GITHUB_REF_NAME:-dev}-${GITHUB_SHA::7}"
+
+          targets=(
+            "darwin arm64"
+            "darwin amd64"
+            "linux arm64"
+            "linux amd64"
+            "windows amd64"
+            "windows arm64"
+          )
+
+          for target in "${targets[@]}"; do
+            read -r goos goarch <<< "$target"
+            ext=""
+            if [ "$goos" = "windows" ]; then
+              ext=".exe"
+            fi
+            out="dist/dot-setup_${goos}_${goarch}${ext}"
+            echo "Building $out..."
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
+              go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o "$out" .
+          done
+
+          (cd dist && sha256sum dot-setup_* > checksums.txt)
+          ls -lh dist/
+
+      - name: Publish rolling release (installer-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="installer-latest"
+          TITLE="Dotfiles TUI Installer (latest)"
+          NOTES="Automated cross-platform build of \`dot-setup\` from commit \`${GITHUB_SHA::7}\`."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" installer/dist/* --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
+          else
+            gh release create "$TAG" installer/dist/* \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --target "$GITHUB_SHA"
+          fi

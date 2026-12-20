@@ -15,7 +15,7 @@ DOTFILES_DIR="$HOME/dotfiles"
 # With "bash -c 'script' --homebrew --github", $0 is --homebrew and $@ is --github; include $0 so both run.
 m0="${0#--}"
 case "$m0" in
-  full|core|homebrew|alfred|git|macos|github|ghostty|tmux) ZERO_IS_MODE=1 ;;
+  full|core|homebrew|alfred|git|macos|github|ghostty|tmux|starship) ZERO_IS_MODE=1 ;;
   *) ZERO_IS_MODE=0 ;;
 esac
 if [ $ZERO_IS_MODE -eq 1 ]; then
@@ -25,13 +25,36 @@ else
 fi
 MODES=()
 if [ ${#ALL_ARGS[@]} -eq 0 ]; then
+  # Interactive TUI installer when no mode flags are passed on a TTY.
+  if [ "${DOT_NO_TUI:-0}" != "1" ] && [ -t 0 ] && [ -t 1 ]; then
+    OS_NAME="$(uname -s | tr '[:upper:]' '[:lower:]')"
+    ARCH_RAW="$(uname -m)"
+    case "$ARCH_RAW" in
+      arm64|aarch64) ARCH_NAME="arm64" ;;
+      x86_64|amd64)  ARCH_NAME="amd64" ;;
+      *)             ARCH_NAME="" ;;
+    esac
+    if [ -n "$ARCH_NAME" ] && { [ "$OS_NAME" = "darwin" ] || [ "$OS_NAME" = "linux" ]; }; then
+      TUI_URL="https://github.com/Naoya-Studio/dotfiles/releases/download/installer-latest/dot-setup_${OS_NAME}_${ARCH_NAME}"
+      TUI_BIN="$(mktemp -t dot-setup.XXXXXX)"
+      if curl -fsSL "$TUI_URL" -o "$TUI_BIN" 2>/dev/null; then
+        chmod +x "$TUI_BIN"
+        "$TUI_BIN"
+        STATUS=$?
+        rm -f "$TUI_BIN"
+        exit $STATUS
+      fi
+      rm -f "$TUI_BIN"
+      echo "Note: TUI installer unavailable; falling back to default full setup."
+    fi
+  fi
   MODES=(full)
 else
   for a in "${ALL_ARGS[@]}"; do
     m="${a#--}"
     case "$m" in
-      full|core|homebrew|alfred|git|macos|github|ghostty|tmux) MODES+=("$m") ;;
-      *) echo "Usage: setup [--full|--core|--homebrew|--alfred|--git|--macos|--github|--ghostty|--tmux] (multiple OK)"; exit 2 ;;
+      full|core|homebrew|alfred|git|macos|github|ghostty|tmux|starship) MODES+=("$m") ;;
+      *) echo "Usage: setup [--full|--core|--homebrew|--alfred|--git|--macos|--github|--ghostty|--tmux|--starship] (multiple OK)"; exit 2 ;;
     esac
   done
 fi
@@ -125,9 +148,9 @@ run_mode() {
     return 0
   fi
 
-  # --- Need brew for github, ghostty, alfred, full, core, tmux ---
+  # --- Need brew for github, ghostty, alfred, full, core, tmux, starship ---
   need_brew() {
-    [[ "$MODE" =~ ^(full|core|alfred|github|ghostty|tmux)$ ]]
+    [[ "$MODE" =~ ^(full|core|alfred|github|ghostty|tmux|starship)$ ]]
   }
   ensure_brew() {
     if command -v brew &>/dev/null; then
@@ -216,6 +239,19 @@ run_mode() {
     return 0
   fi
 
+  # --- Starship ---
+  if [ "$MODE" = "starship" ]; then
+    brew install starship
+    if [ -x "$DOTFILES_DIR/starship/install.sh" ]; then
+      "$DOTFILES_DIR/starship/install.sh"
+    else
+      mkdir -p "$HOME/.config"
+      curl -fsSL "https://raw.githubusercontent.com/Naoya-Studio/dotfiles/main/starship/starship.toml" -o "$HOME/.config/starship.toml"
+    fi
+    echo "Done (starship)."
+    return 0
+  fi
+
   # --- Tmux (tmux + pam-reattach for Touch ID in tmux) ---
   if [ "$MODE" = "tmux" ]; then
     brew install tmux pam-reattach
@@ -284,8 +320,8 @@ if [ ${#MODES[@]} -eq 1 ]; then
   exit 0
 fi
 
-# Multiple modes: run in dependency order (homebrew, git, github, ghostty, alfred, macos, tmux)
-ORDER=(homebrew git github ghostty alfred macos tmux)
+# Multiple modes: run in dependency order (homebrew, git, github, ghostty, starship, alfred, macos, tmux)
+ORDER=(homebrew git github ghostty starship alfred macos tmux)
 for m in "${ORDER[@]}"; do
   for requested in "${MODES[@]}"; do
     if [ "$requested" = "$m" ]; then
