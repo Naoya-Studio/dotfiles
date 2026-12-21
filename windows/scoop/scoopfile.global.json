@@ -15,14 +15,6 @@
   ],
   "apps": [
     {
-      "Name": "antigravity-ide",
-      "Source": "extras"
-    },
-    {
-      "Name": "t3code",
-      "Source": "extras"
-    },
-    {
       "Name": "jq",
       "Source": "main"
     }

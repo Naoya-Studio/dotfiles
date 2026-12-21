@@ -7,3 +7,5 @@ ZedIndustries.Zed
 ArduinoSA.IDE.stable
 wez.wezterm
 JetBrains.Toolbox
+Google.AntigravityIDE
+T3Tools.T3Code
