@@ -107,6 +107,8 @@ if ($IncludeAI) {
                     -Destination (Join-Path $HOME '.codex\AGENTS.md')
     Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\AGENTS.md') `
                     -Destination (Join-Path $HOME '.config\opencode\AGENTS.md')
+    Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\gemini\GEMINI.md') `
+                    -Destination (Join-Path $HOME '.gemini\GEMINI.md')
     Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\gemini\rules\fastsh.md') `
                     -Destination (Join-Path $HOME '.gemini\config\rules\fastsh.md')
     Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\claude\rules\fastsh.md') `

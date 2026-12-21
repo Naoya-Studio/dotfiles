@@ -130,7 +130,7 @@ dotfiles/
 ├── homebrew/            # Homebrew install, autoupdate, allowed.txt (allowlist for dot shared)
 ├── macos/               # set-defaults, set-dock, set-sudo-local-tmux, sudo-recovery.md
 ├── windows/             # install.ps1, PowerShell, WezTerm, Windows Terminal, WSL2, Scoopfile
-├── ai/                  # AGENTS.md, Gemini/Claude rules, custom skills & skill lock
+├── ai/                  # AGENTS.md, GEMINI.md, Gemini/Claude rules, custom skills & skill lock
 ├── alfred/              # Alfred prefs + install
 ├── git/, github/        # Git (gitconfig, global gitignore) & gh config
 ├── ghostty/, starship/, tmux/, zsh/
@@ -148,6 +148,7 @@ dotfiles/
 ./github/install.sh     # gh auth
 ./ghostty/install.sh    # Ghostty config
 ./starship/install.sh   # Starship config
+./ai/install.sh         # AI global rules (GEMINI.md)
 ```
 
 ### How dotfiles are loaded
