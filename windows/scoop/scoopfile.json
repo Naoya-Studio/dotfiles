@@ -1,0 +1,162 @@
+{
+  "buckets": [
+    {
+      "Name": "main",
+      "Source": "https://github.com/ScoopInstaller/Main.git"
+    },
+    {
+      "Name": "extras",
+      "Source": "https://github.com/ScoopInstaller/Extras"
+    },
+    {
+      "Name": "versions",
+      "Source": "https://github.com/ScoopInstaller/Versions"
+    }
+  ],
+  "apps": [
+    {
+      "Name": "antigravity-ide",
+      "Source": "extras"
+    },
+    {
+      "Name": "arduino",
+      "Source": "extras"
+    },
+    {
+      "Name": "cursor",
+      "Source": "extras"
+    },
+    {
+      "Name": "jetbrains-toolbox",
+      "Source": "extras"
+    },
+    {
+      "Name": "mpv",
+      "Source": "extras"
+    },
+    {
+      "Name": "obsidian",
+      "Source": "extras"
+    },
+    {
+      "Name": "t3code",
+      "Source": "extras"
+    },
+    {
+      "Name": "vscode",
+      "Source": "extras"
+    },
+    {
+      "Name": "wezterm",
+      "Source": "extras"
+    },
+    {
+      "Name": "zed",
+      "Source": "extras"
+    },
+    {
+      "Name": "rustyfiles",
+      "Source": "https://raw.githubusercontent.com/gelenmedya/scoop-rustyfiles/master/bucket/rustyfiles.json"
+    },
+    {
+      "Name": "7zip",
+      "Source": "main"
+    },
+    {
+      "Name": "antigravity-cli",
+      "Source": "main"
+    },
+    {
+      "Name": "bun",
+      "Source": "main"
+    },
+    {
+      "Name": "cacert",
+      "Source": "main"
+    },
+    {
+      "Name": "claude-code",
+      "Source": "main"
+    },
+    {
+      "Name": "copilot-cli",
+      "Source": "main"
+    },
+    {
+      "Name": "curl",
+      "Source": "main"
+    },
+    {
+      "Name": "dark",
+      "Source": "main"
+    },
+    {
+      "Name": "ffmpeg",
+      "Source": "main"
+    },
+    {
+      "Name": "gh",
+      "Source": "main"
+    },
+    {
+      "Name": "git",
+      "Source": "main"
+    },
+    {
+      "Name": "gsudo",
+      "Source": "main"
+    },
+    {
+      "Name": "innounp",
+      "Source": "main"
+    },
+    {
+      "Name": "jq",
+      "Source": "main"
+    },
+    {
+      "Name": "nodejs-lts",
+      "Source": "main"
+    },
+    {
+      "Name": "pi-coding-agent",
+      "Source": "main"
+    },
+    {
+      "Name": "pwsh",
+      "Source": "main"
+    },
+    {
+      "Name": "python",
+      "Source": "main"
+    },
+    {
+      "Name": "ripgrep",
+      "Source": "main"
+    },
+    {
+      "Name": "rustup",
+      "Source": "main"
+    },
+    {
+      "Name": "speedtest-cli",
+      "Source": "main"
+    },
+    {
+      "Name": "starship",
+      "Source": "main"
+    },
+    {
+      "Name": "touch",
+      "Source": "main"
+    },
+    {
+      "Name": "wget",
+      "Source": "main"
+    },
+    {
+      "Name": "opencode2",
+      "Source": "versions"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Naoya's dotfiles
 
-Personal dotfiles for macOS, inspired by [holman/dotfiles](https://github.com/holman/dotfiles).
+Personal dotfiles for macOS and Windows, inspired by [holman/dotfiles](https://github.com/holman/dotfiles).
 
 ---
 
@@ -18,6 +18,14 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Naoya-Studio/dotfiles/ma
 
 ```powershell
 irm https://raw.githubusercontent.com/Naoya-Studio/dotfiles/main/script/setup.ps1 | iex
+```
+
+Or apply Windows configs directly after cloning:
+
+```powershell
+.\windows\install.ps1 -DryRun      # Preview changes
+.\windows\install.ps1              # Core configs (Starship, WezTerm, PowerShell profile)
+.\windows\install.ps1 -IncludeAll  # + Windows Terminal, WSL2 (.wslconfig), Scoop packages
 ```
 
 <details>
@@ -121,6 +129,7 @@ dotfiles/
 │   └── setup-shared-homebrew.sh  # One-time: create shared Homebrew prefix
 ├── homebrew/            # Homebrew install, autoupdate, allowed.txt (allowlist for dot shared)
 ├── macos/               # set-defaults, set-dock, set-sudo-local-tmux, sudo-recovery.md
+├── windows/             # install.ps1, PowerShell, WezTerm, Windows Terminal, WSL2, Scoopfile
 ├── alfred/              # Alfred prefs + install
 ├── git/, github/        # Git (gitconfig, global gitignore) & gh config
 ├── ghostty/, starship/, tmux/, zsh/

@@ -1,0 +1,5 @@
+[wsl2]
+memory=8GB
+
+[experimental]
+autoMemoryReclaim=gradual
