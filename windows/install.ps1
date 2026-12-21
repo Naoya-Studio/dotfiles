@@ -14,6 +14,7 @@ param(
     [switch]$IncludeScoop,
     [switch]$IncludeTerminal,
     [switch]$IncludeWSL,
+    [switch]$IncludeAI,
     [switch]$IncludeAll,
     [switch]$DryRun
 )
@@ -24,6 +25,7 @@ if ($IncludeAll) {
     $IncludeScoop = $true
     $IncludeTerminal = $true
     $IncludeWSL = $true
+    $IncludeAI = $true
 }
 
 $dotfilesRoot = Split-Path -Parent $PSScriptRoot
@@ -97,6 +99,18 @@ if ($IncludeTerminal) {
 if ($IncludeWSL) {
     Install-Dotfile -Source (Join-Path $dotfilesRoot 'windows\wsl\.wslconfig') `
                     -Destination (Join-Path $HOME '.wslconfig')
+}
+
+# Optional: AI agent rules & AGENTS.md
+if ($IncludeAI) {
+    Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\AGENTS.md') `
+                    -Destination (Join-Path $HOME '.codex\AGENTS.md')
+    Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\AGENTS.md') `
+                    -Destination (Join-Path $HOME '.config\opencode\AGENTS.md')
+    Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\gemini\rules\fastsh.md') `
+                    -Destination (Join-Path $HOME '.gemini\config\rules\fastsh.md')
+    Install-Dotfile -Source (Join-Path $dotfilesRoot 'ai\claude\rules\fastsh.md') `
+                    -Destination (Join-Path $HOME '.claude\rules\fastsh.md')
 }
 
 # Optional: Scoop packages

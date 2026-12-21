@@ -25,7 +25,7 @@ Or apply Windows configs directly after cloning:
 ```powershell
 .\windows\install.ps1 -DryRun      # Preview changes
 .\windows\install.ps1              # Core configs (Starship, WezTerm, PowerShell profile)
-.\windows\install.ps1 -IncludeAll  # + Windows Terminal, WSL2 (.wslconfig), Scoop packages
+.\windows\install.ps1 -IncludeAll  # + Windows Terminal, WSL2 (.wslconfig), AI rules, Scoop packages
 ```
 
 <details>
@@ -130,6 +130,7 @@ dotfiles/
 ├── homebrew/            # Homebrew install, autoupdate, allowed.txt (allowlist for dot shared)
 ├── macos/               # set-defaults, set-dock, set-sudo-local-tmux, sudo-recovery.md
 ├── windows/             # install.ps1, PowerShell, WezTerm, Windows Terminal, WSL2, Scoopfile
+├── ai/                  # AGENTS.md, Gemini/Claude rules, custom skills & skill lock
 ├── alfred/              # Alfred prefs + install
 ├── git/, github/        # Git (gitconfig, global gitignore) & gh config
 ├── ghostty/, starship/, tmux/, zsh/
