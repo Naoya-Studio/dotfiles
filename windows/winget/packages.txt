@@ -1,0 +1,9 @@
+# Curated WinGet GUI / system packages (self-updating apps + services)
+Tailscale.Tailscale
+Microsoft.VisualStudioCode
+Anysphere.Cursor
+Obsidian.Obsidian
+ZedIndustries.Zed
+ArduinoSA.IDE.stable
+wez.wezterm
+JetBrains.Toolbox

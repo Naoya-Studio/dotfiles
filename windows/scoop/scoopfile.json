@@ -15,43 +15,7 @@
   ],
   "apps": [
     {
-      "Name": "antigravity-ide",
-      "Source": "extras"
-    },
-    {
-      "Name": "arduino",
-      "Source": "extras"
-    },
-    {
-      "Name": "cursor",
-      "Source": "extras"
-    },
-    {
-      "Name": "jetbrains-toolbox",
-      "Source": "extras"
-    },
-    {
       "Name": "mpv",
-      "Source": "extras"
-    },
-    {
-      "Name": "obsidian",
-      "Source": "extras"
-    },
-    {
-      "Name": "t3code",
-      "Source": "extras"
-    },
-    {
-      "Name": "vscode",
-      "Source": "extras"
-    },
-    {
-      "Name": "wezterm",
-      "Source": "extras"
-    },
-    {
-      "Name": "zed",
       "Source": "extras"
     },
     {
@@ -64,6 +28,10 @@
     },
     {
       "Name": "antigravity-cli",
+      "Source": "main"
+    },
+    {
+      "Name": "aria2",
       "Source": "main"
     },
     {
@@ -108,10 +76,6 @@
     },
     {
       "Name": "innounp",
-      "Source": "main"
-    },
-    {
-      "Name": "jq",
       "Source": "main"
     },
     {

@@ -1,0 +1,30 @@
+{
+  "buckets": [
+    {
+      "Name": "main",
+      "Source": "https://github.com/ScoopInstaller/Main.git"
+    },
+    {
+      "Name": "extras",
+      "Source": "https://github.com/ScoopInstaller/Extras"
+    },
+    {
+      "Name": "versions",
+      "Source": "https://github.com/ScoopInstaller/Versions"
+    }
+  ],
+  "apps": [
+    {
+      "Name": "antigravity-ide",
+      "Source": "extras"
+    },
+    {
+      "Name": "t3code",
+      "Source": "extras"
+    },
+    {
+      "Name": "jq",
+      "Source": "main"
+    }
+  ]
+}
